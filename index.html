@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scientific Calculator</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+        input {
+            width: 260px;
+            height: 40px;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 60px;
+            height: 40px;
+            font-size: 16px;
+            margin: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Scientific Calculator</h2>
+
+<input type="text" id="result" readonly><br>
+
+<button onclick="clr()">C</button>
+<button onclick="del()">DEL</button>
+<button onclick="insert('(')">(</button>
+<button onclick="insert(')')">)</button><br>
+
+<button onclick="insert('sin(')">sin</button>
+<button onclick="insert('cos(')">cos</button>
+<button onclick="insert('tan(')">tan</button>
+<button onclick="insert('log(')">log</button><br>
+
+<button onclick="insert('7')">7</button>
+<button onclick="insert('8')">8</button>
+<button onclick="insert('9')">9</button>
+<button onclick="insert('/')">÷</button><br>
+
+<button onclick="insert('4')">4</button>
+<button onclick="insert('5')">5</button>
+<button onclick="insert('6')">6</button>
+<button onclick="insert('*')">×</button><br>
+
+<button onclick="insert('1')">1</button>
+<button onclick="insert('2')">2</button>
+<button onclick="insert('3')">3</button>
+<button onclick="insert('-')">−</button><br>
+
+<button onclick="insert('0')">0</button>
+<button onclick="insert('.')">.</button>
+<button onclick="calculate()">=</button>
+<button onclick="insert('+')">+</button>
+
+<script>
+function insert(val) {
+    document.getElementById("result").value += val;
+}
+
+function clr() {
+    document.getElementById("result").value = "";
+}
+
+function del() {
+    let x = document.getElementById("result").value;
+    document.getElementById("result").value = x.slice(0, -1);
+}
+
+function calculate() {
+    let x = document.getElementById("result").value;
+    x = x.replace("sin", "Math.sin");
+    x = x.replace("cos", "Math.cos");
+    x = x.replace("tan", "Math.tan");
+    x = x.replace("log", "Math.log10");
+    document.getElementById("result").value = eval(x);
+}
+</script>
+
+</body>
+</html>
